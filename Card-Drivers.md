@@ -6,11 +6,11 @@ Cryptographic functions used during authentication are done in software, but the
 
 The AnyCard driver comes in two flavors.
 
-##### Smartcardio
-For Desktop Java Applications, using a PC/SC compatible reader. (anycardscio.jar)  
+##### Smartcardio (anycardscio.jar) 
+For Desktop Java Applications, using a PC/SC compatible reader.  
 
-##### Android NFC
-For Android Applications, with NFC capability (anycardanfc.jar)
+##### Android NFC (anycardanfc.jar)
+For Android Applications, with NFC capability.
 
-## MX Key driver (mxkeyXXXX.jar)
+### MX Key driver (mxkeyXXXX.jar)
 
