@@ -3,23 +3,11 @@
 For this walk-through we are going to be making a very simple java application.
 
 
-
-
-### Smart Card Detection
-
-The sample uses the javax smart card IO library.
-
-    TerminalFactory factory = TerminalFactory.getDefault();
-    List<CardTerminal> terminals = factory.terminals().list();
-    CardTerminal selectedTerminal = terminals.get(0);
-    selectedTerminal.waitForCardPresent(10000);
-
-The card will be read from the first available reader.
-
 ### Certificates and Key
 
 Three file are required by the Software Smart Card module. 
 * CA Certificate List
+
 * Client Certificate
 * Client Private Key 
 
@@ -38,6 +26,17 @@ Three file are required by the Software Smart Card module.
         File clientKeyFile = new File("client.key");
 
 The file paths are used in the TLS Setup 
+
+### Smart Card Detection
+
+The sample uses the javax smart card IO library.
+
+    TerminalFactory factory = TerminalFactory.getDefault();
+    List<CardTerminal> terminals = factory.terminals().list();
+    CardTerminal selectedTerminal = terminals.get(0);
+    selectedTerminal.waitForCardPresent(10000);
+
+The card will be read from the first available reader.
 
 ### TLS Setup
 
@@ -58,6 +57,7 @@ The file paths are used in the TLS Setup
     SmartcardTlsClient client = new SmartcardTlsClient(host, smartcard, trustedCerts);
 
 Attempt to establish the TLS Session:
+     
     tlsClientProtocol.connect(client);
 
 ### Secure Communication
