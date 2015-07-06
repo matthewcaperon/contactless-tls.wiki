@@ -1,5 +1,73 @@
-Sample Walkthrough
-
 ### Project Setup
 
 For this walk-through we are going to be making a very simple java application.
+
+### Smart Card Detection
+
+The sample uses the javax smart card IO library.
+
+    TerminalFactory factory = TerminalFactory.getDefault();
+    List<CardTerminal> terminals = factory.terminals().list();
+    CardTerminal selectedTerminal = terminals.get(0);
+    selectedTerminal.waitForCardPresent(10000);
+
+The card will be read from the first available reader.
+
+### Certificates and Key
+
+Three file are required by the Software Smart Card module. 
+* CA Certificate List
+* Client Certificate
+* Client Private Key 
+
+        File caCertFile1   = new File("ca1.crt"); 
+        File caCertFile2   = new File("ca2.crt");
+        byte[][] trustedCerts = new byte[2][];
+        
+        if(caCertFile1.canRead() && caCertFile2.canRead()){
+            trustedCerts[0] = Files.readAllBytes(caCertFile1.toPath());
+            trustedCerts[1] = Files.readAllBytes(caCertFile2.toPath());
+        } else {
+            return;
+        }
+  
+        File clientCertFile = new File("client.crt"); 
+        File clientKeyFile = new File("client.key");
+
+The file paths are used in the TLS Setup 
+
+### TLS Setup
+
+    Smartcard smartcard = new SoftCard( 
+                    Files.readAllBytes(clientKeyFile.toPath()), 
+                    Files.readAllBytes(clientCertFile.toPath()));
+
+    // For MicroKey Card
+    //Microkey smartcard = new Microkey(terminals.get(0));
+
+    // Generate Random Number
+    SecureRandom secureRandom = new SecureRandom();
+
+    // Setup TLS Protocol
+    TlsClientProtocol tlsClientProtocol = new TlsClientProtocol(
+    socket.getInputStream(), socket.getOutputStream(), secureRandom);
+
+    SmartcardTlsClient client = new SmartcardTlsClient(host, smartcard, trustedCerts);
+
+Attempt to establish the TLS Session:
+    tlsClientProtocol.connect(client);
+
+### Secure Communication
+
+The TLS Session has now been established.
+This example shows sending a HTTP GET. Additional headers could be written to the stream.
+
+    OutputStream output = tlsClientProtocol.getOutputStream();
+    String reqHeader = "GET /info HTTP/1.1\r\nHost: " + host + "\r\nConnection: close\r\n\r\n";
+    output.write(reqHeader.getBytes("UTF-8"));
+
+The HTTP response is read as an InputStream
+
+    InputStream input = tlsClientProtocol.getInputStream();
+    System.out.println(convertStreamToString(input));
+
