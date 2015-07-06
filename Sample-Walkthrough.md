@@ -2,6 +2,9 @@
 
 For this walk-through we are going to be making a very simple java application.
 
+
+
+
 ### Smart Card Detection
 
 The sample uses the javax smart card IO library.
@@ -71,3 +74,7 @@ The HTTP response is read as an InputStream
     InputStream input = tlsClientProtocol.getInputStream();
     System.out.println(convertStreamToString(input));
 
+    static String convertStreamToString(java.io.InputStream is) {
+      java.util.Scanner s = new java.util.Scanner(is).useDelimiter("\\A");
+      return s.hasNext() ? s.next() : "";
+    }
