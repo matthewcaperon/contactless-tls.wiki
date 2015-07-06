@@ -2,4 +2,6 @@ The diagram below shows the library components used within the contactless-TLS s
 
 ![CL-TLS library and dependent components](https://raw.githubusercontent.com/matthewcaperon/contactless-tls/master/docs/Diag2.png)
 
-The cltls library provides the TLS client and is dependent on the [SpongyCastle](https://rtyley.github.io/spongycastle/) cryptographic API's.
+Your Application will need to import at least three java libraries. Firstly the [SpongyCastle](https://rtyley.github.io/spongycastle/) library (core-1.51.X.X.jar) this provides various dependent  Cryptographic API's and manages the TLS protocol.
+
+ 
