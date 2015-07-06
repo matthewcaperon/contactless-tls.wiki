@@ -1,6 +1,7 @@
 ## The TLS Session
 
-The TLS Session is a secure connection between a client and a server. The TLS protocol uses both public-key and symmetric-key encryption. Public-key encryption is used in the handshake and key exchange. This authentication phase establishes the session and eventually creates the session encryption key. The symmetric session key is used to provide faster encryption and decryption of data. 
+The TLS Session is a secure connection between a client and a server.
+The TLS protocol uses both public-key and symmetric-key cryptography. Public-key cryptography is used while the handshake and key exchange takes place, allowing sensitive key generation data to be sent securely between the client and server. Once the session keys have been created the session begins. The session keys are symmetric keys, these are suited for faster encryption and decryption operations. 
 
 <br />
 
@@ -20,4 +21,4 @@ This is an example cipher suite showing the algorithms used in the secure connec
 
 * SHA - Generate message hashes and signatures to ensure the integrity of a message (message authentication)
 
-The Smart Card authentication is used in the Key Exchange stage of the handshake in creating the session encryption key. 
+The Smart Card is used at the Key Exchange stage of the handshake to create the session key. 
