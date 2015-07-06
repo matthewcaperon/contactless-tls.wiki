@@ -2,7 +2,10 @@
 
 This library adds client certificate authentication using a contactless smart card over a tls/ssl connection
 
-* [Background](https://github.com/matthewcaperon/contactless-tls/wiki/Background)
-* [Library Overview](https://github.com/matthewcaperon/contactless-tls/wiki/Library-Overview)
-* [Card Drivers](https://github.com/matthewcaperon/contactless-tls/wiki/Card-Drivers)
-* [Sample Walkthough](https://github.com/matthewcaperon/contactless-tls/wiki/Sample-Walkthrough)
+* [Background](https://github.com/matthewcaperon/contactless-tls/wiki/Background) - Provides a brief overview of the TLS session and at which stage the Smart Card is used.
+
+* [Library Overview](https://github.com/matthewcaperon/contactless-tls/wiki/Library-Overview) - Importing the library and the library components of the contactless-TLS solution.
+
+* [Card Drivers](https://github.com/matthewcaperon/contactless-tls/wiki/Card-Drivers) - Setup the Card Drivers for different platforms.
+
+* [Sample Walkthough](https://github.com/matthewcaperon/contactless-tls/wiki/Sample-Walkthrough) - An explanation of how the sample code utilities the library.
