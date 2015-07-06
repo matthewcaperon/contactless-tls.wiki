@@ -8,6 +8,6 @@ Firstly the [SpongyCastle](https://rtyley.github.io/spongycastle/) library (core
 
 Secondly the Contactless-TLS library (cltls.jar). This library contains the custom Smartcard TLS Client, which is a extension of the Default TLS Client within the SpongyCastle package. This custom Smartcard TLS Client directs private key requests during authentication to a smartcard driver. 
 
-Thirdly a smartcard driver. The smartcard driver is responsible for the communication between specific card readers and specific cards. A driver can be platform dependent and therefore driver libraries are not packaged within the Contactless-TLS library. You must choose one the card drivers available. See section [Card Drivers]().
+Thirdly a smartcard driver. The smartcard driver is responsible for the communication between specific card readers and specific cards. A driver can be platform dependent and therefore driver libraries are not packaged within the Contactless-TLS library. You must choose one the card drivers available. See section [Card Drivers](https://github.com/matthewcaperon/contactless-tls/wiki/Card-Drivers).
 
  
