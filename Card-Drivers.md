@@ -1,18 +1,11 @@
-### AnyCard Driver (anycardXXXX.jar)
+### SoftCard Driver (anycardXXXX.jar)
 
-The AnyCard driver is only used to simulate contactless TLS solution without having a MxKey smartcard.
-
-Cryptographic functions used during authentication are done in software, but the software deliberately waits for 'Any' contactless smartcard to come within the readers field.
+The SoftCard driver is only used to simulate a smartcard in software. Use this driver for demo purposes when you do not have a MxKey smartcard.
 
 The client key and certificate are provided during instantiation. 
 
-The AnyCard driver comes in two flavors.
-
-##### Smartcardio (anycardscio.jar) 
-For Desktop Java Applications, using a PC/SC compatible reader.  
-
-##### Android NFC (anycardanfc.jar)
-For Android Applications, with NFC capability.
+##### Smartcardio (softcard.jar) 
+For Desktop Java Applications or Android Applications.
 
 ### MX Key driver (mxkeyXXXX.jar)
 
