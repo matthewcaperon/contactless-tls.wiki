@@ -1,4 +1,4 @@
-### SoftCard Driver (anycardXXXX.jar)
+### SoftCard Driver (softcard.jar)
 
 The SoftCard driver is only used to simulate a smartcard in software. Use this driver for demo purposes when you do not have a MxKey smartcard.
 
