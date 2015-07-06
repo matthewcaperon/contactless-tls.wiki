@@ -4,9 +4,10 @@ The TLS Session is a secure connection between a client and a server.
 The TLS protocol uses both public-key and symmetric-key cryptography. Public-key cryptography is used while the handshake and key exchange takes place, allowing sensitive key generation data to be sent securely between the client and server. Once the session keys have been created the session begins. The session keys are symmetric keys, these are suited for faster encryption and decryption operations. 
 
 <br />
-
+**TLS Session with contactless-tls application**
+<br />
+<br />
 ![TLS Diagram](https://github.com/matthewcaperon/contactless-tls/blob/master/images/tls.png)
-
 <br />
 
 **TLS Cipher Suite**
