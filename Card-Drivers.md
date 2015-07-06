@@ -4,6 +4,8 @@ The AnyCard driver is only used to simulate contactless TLS solution without hav
 
 Cryptographic functions used during authentication are done in software, but the software deliberately waits for 'Any' contactless smartcard to come within the readers field.
 
+The client key and certificate are provided during instantiation. 
+
 The AnyCard driver comes in two flavors.
 
 ##### Smartcardio (anycardscio.jar) 
