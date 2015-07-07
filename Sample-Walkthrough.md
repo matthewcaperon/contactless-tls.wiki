@@ -9,7 +9,13 @@ Secondly add the required libraries into the project dependencies.
 - [Contactless-TLS](https://github.com/matthewcaperon/contactless-tls) library 
 - [AnyCard](https://github.com/matthewcaperon/contactless-tls) driver 
 
-For NetBeans: Project Properties-> 'Libraries' Category-> 'Compile' Tab-> 'Add JAR/Folder'
+To add the libraries to a NetBeans project: <br />
+Project Properties-> 'Libraries' Category-> 'Compile' Tab-> 'Add JAR/Folder'
+
+To add the libraries to an Eclipse project: <br />
+Project Properties-> 'Java Build Path' Category-> 'Libraries' Tab-> 'Add JARs...' or 'Add External JARs...'
+
+The libraries in this example exist within the 'libs' project directory.
 
 Libraries added in the NetBeans IDE:
 
