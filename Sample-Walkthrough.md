@@ -2,10 +2,20 @@
 
 For this walk-through we are going to be making a very simple java application.
 
+Firstly create a new java application project using the IDE of your choice.
+
+Secondly add the required libraries into the project dependencies.
+- [SpongyCastle](https://github.com/matthewcaperon/contactless-tls/blob/master/libs/core-1.51.0.0.jar) Core library 
+- [Contactless-TLS](https://github.com/matthewcaperon/contactless-tls) library 
+- [AnyCard](https://github.com/matthewcaperon/contactless-tls) driver 
+
+Example of libraries added to the NetBeans IDE:
+
+Finally download the test certificates and key credentials and place them in the project directory or a location of your choice. 
 
 ### Certificates and Key
 
-Three file are required by the Software Smart Card module. 
+Three files are required by the Software Smart Card module. They are placed in the project root directory in this example. Modify the path as required for a different location. 
 * CA Certificate List
 
 * Client Certificate
