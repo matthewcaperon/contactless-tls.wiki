@@ -131,7 +131,7 @@ The TLS Session has now been established.
 This example shows sending a HTTP GET. Additional headers could be written to the stream.
 
     OutputStream output = tlsClientProtocol.getOutputStream();
-    String reqHeader = "GET /info HTTP/1.1\r\n" + 
+    String reqHeader = "GET / HTTP/1.1\r\n" + 
                        "Host: " + host + "\r\n" +
                        "Connection: close\r\n\r\n";
     output.write(reqHeader.getBytes("UTF-8"));
@@ -153,3 +153,5 @@ Use your IDE to add necessary java imports (Alt+Return NetBeans)/(Hover mouse Ec
 Finally handle the exceptions by surrounding with try-catch or throwing the Exception from main.
 
 Your sample is now complete.
+
+When the project is built and run, the expected response body is the HTML heading "Secure Area".
