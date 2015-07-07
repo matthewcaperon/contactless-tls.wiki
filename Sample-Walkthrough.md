@@ -7,8 +7,8 @@ Firstly create a new java application project using the IDE of your choice.
 
 Secondly download and add the required libraries into the project dependencies:
 - [SpongyCastle](https://github.com/matthewcaperon/contactless-tls/blob/master/libs/core-1.51.0.0.jar?raw=true) Core library 
-- [Contactless-TLS](https://github.com/matthewcaperon/contactless-tls/tree/master/lib-cltls?raw=true) library 
-- [SoftCard](https://github.com/matthewcaperon/contactless-tls/tree/master/card-drivers/softcard?raw=true) driver 
+- [Contactless-TLS](https://github.com/matthewcaperon/contactless-tls/blob/master/lib-cltls/dist/contactless-tls.jar?raw=true) library 
+- [SoftCard](https://github.com/matthewcaperon/contactless-tls/blob/master/card-drivers/softcard/dist/softcard.jar?raw=true) driver 
 
 <br />
 ******* Step Required ONLY when using a MicroKey smart card *******<br /> 
