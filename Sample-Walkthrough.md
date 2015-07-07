@@ -7,12 +7,15 @@ Firstly create a new java application project using the IDE of your choice.
 
 Secondly add the required libraries into the project dependencies:
 - [SpongyCastle](https://github.com/matthewcaperon/contactless-tls/blob/master/libs/core-1.51.0.0.jar) Core library 
-- [Contactless-TLS](https://github.com/matthewcaperon/contactless-tls) library 
-- [SoftCard](https://github.com/matthewcaperon/contactless-tls) driver 
+- [Contactless-TLS](https://github.com/matthewcaperon/contactless-tls/tree/master/lib-cltls) library 
+- [SoftCard](https://github.com/matthewcaperon/contactless-tls/tree/master/card-drivers/softcard) driver 
 
 <br />
-******* Step Required ONLY when using a MicroKey smart card *******<br /> Use the MicroKey driver instead of SoftCard driver:
-- [MicroKey](https://github.com/matthewcaperon/contactless-tls/blob/master/card-drivers/mxkeyscio.jar) driver <br /><br />
+******* Step Required ONLY when using a MicroKey smart card *******<br /> 
+<br />Use the MicroKey driver instead of SoftCard driver:
+- [MicroKey](https://github.com/matthewcaperon/contactless-tls/blob/master/card-drivers/mxkeyscio.jar) driver
+
+******************************************************************************* <br />
 
 To add the libraries to a NetBeans project: <br />
 Project Properties-> 'Libraries' Category-> 'Compile' Tab-> 'Add JAR/Folder'
@@ -26,41 +29,35 @@ Libraries added in the NetBeans IDE:
 
 ![NetBeans Library Setup](https://raw.githubusercontent.com/matthewcaperon/contactless-tls/master/images/netbeans.png)
 
-Finally download the test certificates and key credentials and place them in the project directory or a location of your choice. 
+### CA and Client Credentials
 
-### Certificates and Key
+Three files are required by the Software Smart Card module. They are placed in the project root directory in this example. Modify the path as required for a different location.
 
-Three files are required by the Software Smart Card module. They are placed in the project root directory in this example. Modify the path as required for a different location. 
-* CA Certificate List
+An example host <https://ssl.microexpert.com> and credentials have been provided for this walkthrough. 
 
-* Client Certificate
-* Client Private Key 
-
-An example host using SSL/TLS and the required credentials have been provided for purposes of this walkthrough. 
+Click here to download the test certificates and key credentials. Place them in the project directory or a location of your choice.
+The package contains the CA Certificate, Client Certificate and Private Key. 
 
 Click [here](http://linuxconfig.org/apache-web-server-ssl-authentication) for a reference to help setup your own host enabled with SSL/TLS using the web server [Apache](https://httpd.apache.org/) and using [OpenSSL](http://www.openssl.org/) to create the credentials.
 <br />
-<br />
+
+Next we need to get all the credentials. Each CA cert is read into a byte array and the client cert and key file paths are found.
 
         File caCertFile1   = new File("ca1.crt"); 
         File caCertFile2   = new File("ca2.crt");
         byte[][] trustedCerts = new byte[2][];
         
-        if(caCertFile1.canRead() && caCertFile2.canRead()){
-            trustedCerts[0] = Files.readAllBytes(caCertFile1.toPath());
-            trustedCerts[1] = Files.readAllBytes(caCertFile2.toPath());
-        } else {
-            return;
-        }
+        trustedCerts[0] = Files.readAllBytes(caCertFile1.toPath());
+        trustedCerts[1] = Files.readAllBytes(caCertFile2.toPath());
   
         File clientCertFile = new File("client.crt"); 
         File clientKeyFile = new File("client.key");
 
-The file paths are used in the TLS Setup 
+The file paths of the CA certs, client cert and key are used as part of the TLS Setup. 
 
 ### Smart Card Detection
 
-The sample uses the javax smart card IO library.
+Use javax smart card IO library to select the terminal and wait for card.
 
     TerminalFactory factory = TerminalFactory.getDefault();
     List<CardTerminal> terminals = factory.terminals().list();
@@ -73,30 +70,35 @@ The card will be read from the first available reader.
 
 In SoftCard mode any card present at the selected terminal will begin the TLS Session.
 
-    Smartcard smartcard = new SoftCard( 
-                    Files.readAllBytes(clientKeyFile.toPath()), 
-                    Files.readAllBytes(clientCertFile.toPath()));
+    Smartcard smartcard = new SoftCard(Files.readAllBytes(clientKeyFile.toPath()), 
+                                       Files.readAllBytes(clientCertFile.toPath()));
+
+The software library performs the functionality that would normally be carried out by a real MicroKey smart card. As such the Software Smart Card requires the client certificate and private key files. 
 <br /><br />
-******* Step Required ONLY when using a MicroKey smart card *******<br /> 
+******* Step Required ONLY when using a MicroKey smart card *******
+
 Use the MicroKey smart card instead of SoftCard smart card.<br /> 
  The selected terminal is provided to the MicroKey IO driver. 
 
     // For MicroKey Card
     Microkey smartcard = new Microkey(selectedTerminal);
+********************************************************************************<br />
 
-<br />
-
-The software library performs the functionality that would normally be carried out by a real MicroKey smart card. As such the Software Smart Card requires the client certificate and private key files. 
+Generate a random number and setup the TLS protocol by creating a socket to the host address and passing the input and output streams. The TLSClientProtocol is responsible for managing the handshake, sending and parsing certificate messages.
 
     // Generate Random Number
     SecureRandom secureRandom = new SecureRandom();
 
+    // Sample host address
     String host = "ssl.microexpert.com";       
     Socket socket = new Socket(host, 443);
 
     // Setup TLS Protocol
-    TlsClientProtocol tlsClientProtocol = new TlsClientProtocol(
-    socket.getInputStream(), socket.getOutputStream(), secureRandom);
+    TlsClientProtocol tlsClientProtocol = new TlsClientProtocol(socket.getInputStream(),
+                                                                socket.getOutputStream(), 
+                                                                secureRandom);
+
+Setup the smart card TLS client. This is the bridge between the smart card and TLS connection. It is responsible for obtaining the client certificate from smart card, managing the cipher suites, client extensions and determining which TLS Version to use.
 
     SmartcardTlsClient client = new SmartcardTlsClient(host, smartcard, trustedCerts);
 
@@ -120,11 +122,13 @@ The HTTP response is read as an InputStream
     InputStream input = tlsClientProtocol.getInputStream();
     System.out.println(convertStreamToString(input));
 
-Stream to String function:
+Convert InputStream to String function:
 
     static String convertStreamToString(java.io.InputStream is) {
       java.util.Scanner s = new java.util.Scanner(is).useDelimiter("\\A");
       return s.hasNext() ? s.next() : "";
     }
 
-Your Sample is now complete.
+Use your IDE to add necessary java imports (Alt+Return NetBeans)/(Hover mouse Eclipse). 
+
+Your sample is now complete.
