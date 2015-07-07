@@ -35,8 +35,8 @@ Three files are required by the Software Smart Card module. They are placed in t
 
 An example host <https://ssl.microexpert.com> and credentials have been provided for this sample. 
 
-Click here to download the test certificates and key credentials. Place them in the project directory or a location of your choice.
-The package contains the CA Certificate, Client Certificate and Private Key. 
+Click [here](https://github.com/matthewcaperon/contactless-tls/blob/master/downloads/credentials.zip?raw=true) to download the test certificates and key credentials. Place them in the project directory or a location of your choice.
+The package contains the 2 CA certificates, a client certificate and private key. 
 
 Click [here](http://linuxconfig.org/apache-web-server-ssl-authentication) for a reference to help setup your own host enabled with SSL/TLS using the web server [Apache](https://httpd.apache.org/) and using [OpenSSL](http://www.openssl.org/) to create the credentials.
 <br />
