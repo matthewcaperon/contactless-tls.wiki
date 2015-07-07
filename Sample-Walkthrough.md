@@ -38,10 +38,10 @@ An example host <https://ssl.microexpert.com> and credentials have been provided
 Click [here](https://github.com/matthewcaperon/contactless-tls/blob/master/downloads/credentials.zip?raw=true) to download the test certificates and key credentials. Place them in the project directory or a location of your choice.
 The package contains the 2 CA certificates, a client certificate and private key. 
 
-Click [here](http://linuxconfig.org/apache-web-server-ssl-authentication) for a reference to help setup your own host enabled with SSL/TLS using the web server [Apache](https://httpd.apache.org/) and using [OpenSSL](http://www.openssl.org/) to create the credentials.
+If you want to setup your own host and credentials click [here](http://linuxconfig.org/apache-web-server-ssl-authentication) for a reference to help setup your own host enabled with SSL/TLS using the web server [Apache](https://httpd.apache.org/) and using [OpenSSL](http://www.openssl.org/) to create the credentials.
 <br />
 
-Next we need to get all the credentials. Each CA cert is read into a byte array and the client cert and key file paths are found.
+Next we need to load in all the credentials. Each CA certificate is read into a multidimensional byte array (list). The client certificate and key file full path string is found.
 
         File caCertFile1   = new File("ca1.crt"); 
         File caCertFile2   = new File("ca2.crt");
