@@ -1,11 +1,11 @@
 ### Project Setup
 
 For this walk-through we are going to be making a very simple java application. <br />
-This sample will use the Software Smart Card library which allows any Smart Card to establish a TLS Connection. 
+This sample will use the software smart card library which allows any smart card to begin a TLS Connection. 
 
 Firstly create a new java application project using the IDE of your choice.
 
-Secondly add the required libraries into the project dependencies:
+Secondly download and add the required libraries into the project dependencies:
 - [SpongyCastle](https://github.com/matthewcaperon/contactless-tls/blob/master/libs/core-1.51.0.0.jar) Core library 
 - [Contactless-TLS](https://github.com/matthewcaperon/contactless-tls/tree/master/lib-cltls) library 
 - [SoftCard](https://github.com/matthewcaperon/contactless-tls/tree/master/card-drivers/softcard) driver 
@@ -33,7 +33,7 @@ Libraries added in the NetBeans IDE:
 
 Three files are required by the Software Smart Card module. They are placed in the project root directory in this example. Modify the path as required for a different location.
 
-An example host <https://ssl.microexpert.com> and credentials have been provided for this walkthrough. 
+An example host <https://ssl.microexpert.com> and credentials have been provided for this sample. 
 
 Click here to download the test certificates and key credentials. Place them in the project directory or a location of your choice.
 The package contains the CA Certificate, Client Certificate and Private Key. 
