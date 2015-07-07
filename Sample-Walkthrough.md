@@ -82,6 +82,11 @@ Use javax smart card IO library to select the terminal and wait for card.
     List<CardTerminal> terminals = factory.terminals().list();
     CardTerminal selectedTerminal = terminals.get(0);
     selectedTerminal.waitForCardPresent(10000);
+   
+    if(!selectedTerminal.isCardPresent()){
+        System.out.println("Card not found");
+        return;
+    }
 
 The card will be read from the first available reader.
 
