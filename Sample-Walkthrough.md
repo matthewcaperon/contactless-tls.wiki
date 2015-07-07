@@ -1,13 +1,18 @@
 ### Project Setup
 
-For this walk-through we are going to be making a very simple java application.
+For this walk-through we are going to be making a very simple java application. <br />
+This sample will use the Software Smart Card library which allows any Smart Card to establish a TLS Connection. 
 
 Firstly create a new java application project using the IDE of your choice.
 
-Secondly add the required libraries into the project dependencies.
+Secondly add the required libraries into the project dependencies:
 - [SpongyCastle](https://github.com/matthewcaperon/contactless-tls/blob/master/libs/core-1.51.0.0.jar) Core library 
 - [Contactless-TLS](https://github.com/matthewcaperon/contactless-tls) library 
-- [AnyCard](https://github.com/matthewcaperon/contactless-tls) driver 
+- [SoftCard](https://github.com/matthewcaperon/contactless-tls) driver 
+
+<br />
+******* Step Required ONLY when using a MicroKey smart card *******<br /> Use the MicroKey driver instead of SoftCard driver:
+- [MicroKey](https://github.com/matthewcaperon/contactless-tls/blob/master/card-drivers/mxkeyscio.jar) driver <br /><br />
 
 To add the libraries to a NetBeans project: <br />
 Project Properties-> 'Libraries' Category-> 'Compile' Tab-> 'Add JAR/Folder'
@@ -66,12 +71,22 @@ The card will be read from the first available reader.
 
 ### TLS Setup
 
+In SoftCard mode any card present at the selected terminal will begin the TLS Session.
+
     Smartcard smartcard = new SoftCard( 
                     Files.readAllBytes(clientKeyFile.toPath()), 
                     Files.readAllBytes(clientCertFile.toPath()));
+<br /><br />
+******* Step Required ONLY when using a MicroKey smart card *******<br /> 
+Use the MicroKey smart card instead of SoftCard smart card.<br /> 
+ The selected terminal is provided to the MicroKey smart card. The MicroKey driver also needs to be added as a project dependency.
 
     // For MicroKey Card
-    //Microkey smartcard = new Microkey(terminals.get(0));
+    Microkey smartcard = new Microkey(selectedTerminal);
+
+<br />
+
+The software library performs the functionality that would normally be carried out by a real MicroKey smart card. As such the Software Smart Card requires the client certificate and private key files. 
 
     // Generate Random Number
     SecureRandom secureRandom = new SecureRandom();
