@@ -6,14 +6,14 @@ This sample will use the software smart card library which allows any smart card
 Firstly create a new java application project using the IDE of your choice.
 
 Secondly download and add the required libraries into the project dependencies:
-- [SpongyCastle](https://github.com/matthewcaperon/contactless-tls/blob/master/libs/core-1.51.0.0.jar) Core library 
-- [Contactless-TLS](https://github.com/matthewcaperon/contactless-tls/tree/master/lib-cltls) library 
-- [SoftCard](https://github.com/matthewcaperon/contactless-tls/tree/master/card-drivers/softcard) driver 
+- [SpongyCastle](https://github.com/matthewcaperon/contactless-tls/blob/master/libs/core-1.51.0.0.jar?raw=true) Core library 
+- [Contactless-TLS](https://github.com/matthewcaperon/contactless-tls/tree/master/lib-cltls?raw=true) library 
+- [SoftCard](https://github.com/matthewcaperon/contactless-tls/tree/master/card-drivers/softcard?raw=true) driver 
 
 <br />
 ******* Step Required ONLY when using a MicroKey smart card *******<br /> 
 <br />Use the MicroKey driver instead of SoftCard driver:
-- [MicroKey](https://github.com/matthewcaperon/contactless-tls/blob/master/card-drivers/mxkeyscio.jar) driver
+- [MicroKey](https://github.com/matthewcaperon/contactless-tls/blob/master/card-drivers/mxkeyscio.jar?raw=true) driver
 
 ******************************************************************************* <br />
 
@@ -27,7 +27,7 @@ The libraries in this example exist within the 'libs' project directory.
 
 Libraries added in the NetBeans IDE:
 
-![NetBeans Library Setup](https://raw.githubusercontent.com/matthewcaperon/contactless-tls/master/images/netbeans.png)
+![NetBeans Library Setup](https://raw.githubusercontent.com/matthewcaperon/contactless-tls/master/images/netbeans.png?raw=true)
 
 ### CA and Client Credentials
 
