@@ -79,7 +79,7 @@ In SoftCard mode any card present at the selected terminal will begin the TLS Se
 <br /><br />
 ******* Step Required ONLY when using a MicroKey smart card *******<br /> 
 Use the MicroKey smart card instead of SoftCard smart card.<br /> 
- The selected terminal is provided to the MicroKey smart card. The MicroKey driver also needs to be added as a project dependency.
+ The selected terminal is provided to the MicroKey IO driver. 
 
     // For MicroKey Card
     Microkey smartcard = new Microkey(selectedTerminal);
