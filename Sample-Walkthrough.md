@@ -9,7 +9,11 @@ Secondly add the required libraries into the project dependencies.
 - [Contactless-TLS](https://github.com/matthewcaperon/contactless-tls) library 
 - [AnyCard](https://github.com/matthewcaperon/contactless-tls) driver 
 
-Example of libraries added to the NetBeans IDE:
+For NetBeans: Project Properties-> 'Libraries' Category-> 'Compile' Tab-> 'Add JAR/Folder'
+
+Libraries added in the NetBeans IDE:
+
+![NetBeans Library Setup](https://raw.githubusercontent.com/matthewcaperon/contactless-tls/master/images/netbeans.png)
 
 Finally download the test certificates and key credentials and place them in the project directory or a location of your choice. 
 
