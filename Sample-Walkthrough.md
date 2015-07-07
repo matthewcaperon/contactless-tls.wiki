@@ -21,6 +21,12 @@ Three files are required by the Software Smart Card module. They are placed in t
 * Client Certificate
 * Client Private Key 
 
+An example host using SSL/TLS and the required credentials have been provided for purposes of this walkthrough. 
+
+Click [here](http://linuxconfig.org/apache-web-server-ssl-authentication) for a reference to help setup your own host enabled with SSL/TLS using the web server [Apache](https://httpd.apache.org/) and using [OpenSSL](http://www.openssl.org/) to create the credentials.
+<br />
+<br />
+
         File caCertFile1   = new File("ca1.crt"); 
         File caCertFile2   = new File("ca2.crt");
         byte[][] trustedCerts = new byte[2][];
@@ -60,7 +66,7 @@ The card will be read from the first available reader.
     // Generate Random Number
     SecureRandom secureRandom = new SecureRandom();
 
-    String host = "sitea.tibado.com";       
+    String host = "ssl.microexpert.com";       
     Socket socket = new Socket(host, 443);
 
     // Setup TLS Protocol
@@ -79,7 +85,9 @@ The TLS Session has now been established.
 This example shows sending a HTTP GET. Additional headers could be written to the stream.
 
     OutputStream output = tlsClientProtocol.getOutputStream();
-    String reqHeader = "GET /info HTTP/1.1\r\nHost: " + host + "\r\nConnection: close\r\n\r\n";
+    String reqHeader = "GET /info HTTP/1.1\r\n" + 
+                       "Host: " + host + "\r\n" +
+                       "Connection: close\r\n\r\n";
     output.write(reqHeader.getBytes("UTF-8"));
 
 The HTTP response is read as an InputStream
@@ -93,3 +101,5 @@ Stream to String function:
       java.util.Scanner s = new java.util.Scanner(is).useDelimiter("\\A");
       return s.hasNext() ? s.next() : "";
     }
+
+Your Sample is now complete.
