@@ -5,6 +5,10 @@ This sample will use the software smart card library which allows any smart card
 
 Firstly create a new java application project using the IDE of your choice.
 
+To create a new project with NetBeans: <br />
+* 'File'-> 'New Project'-> 'Java' Category -> 'Java Application' 
+* Enter your project name and location and click 'finish'
+
 Secondly download and add the required libraries into the project dependencies:
 - [SpongyCastle](https://github.com/matthewcaperon/contactless-tls/blob/master/libs/core-1.51.0.0.jar?raw=true) Core library 
 - [Contactless-TLS](https://github.com/matthewcaperon/contactless-tls/blob/master/lib-cltls/dist/contactless-tls.jar?raw=true) library 
@@ -17,6 +21,20 @@ Secondly download and add the required libraries into the project dependencies:
 
 ******************************************************************************* <br />
 
+### Project Files
+
+The project root directory with a NetBeans project: 
+
+* src
+* libs
+* nbproject
+* ca1.crt
+* ca2.crt
+* client.crt
+* client.key
+
+### Project Dependencies 
+
 To add the libraries to a NetBeans project: <br />
 Project Properties-> 'Libraries' Category-> 'Compile' Tab-> 'Add JAR/Folder'
 
@@ -28,6 +46,7 @@ The libraries in this example exist within the 'libs' project directory.
 Libraries added in the NetBeans IDE:
 
 ![NetBeans Library Setup](https://raw.githubusercontent.com/matthewcaperon/contactless-tls/master/images/netbeans.png?raw=true)
+
 
 ### CA and Client Credentials
 
@@ -53,7 +72,7 @@ Next we need to load in all the credentials. Each CA certificate is read into a 
         File clientCertFile = new File("client.crt"); 
         File clientKeyFile = new File("client.key");
 
-The file paths of the CA certs, client cert and key are used as part of the TLS Setup. 
+The file paths of the CA certs, client cert and key are used as part of the TLS Setup. The project root directory contains all the downloaded credentials in this example.
 
 ### Smart Card Detection
 
@@ -129,6 +148,8 @@ Convert InputStream to String function:
       return s.hasNext() ? s.next() : "";
     }
 
-Use your IDE to add necessary java imports (Alt+Return NetBeans)/(Hover mouse Eclipse). 
+Use your IDE to add necessary java imports (Alt+Return NetBeans)/(Hover mouse Eclipse).
+
+Finally handle the exceptions by surrounding with try-catch or throwing the Exception from main.
 
 Your sample is now complete.
