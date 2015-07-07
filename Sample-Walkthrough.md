@@ -50,6 +50,9 @@ The card will be read from the first available reader.
     // Generate Random Number
     SecureRandom secureRandom = new SecureRandom();
 
+    String host = "sitea.tibado.com";       
+    Socket socket = new Socket(host, 443);
+
     // Setup TLS Protocol
     TlsClientProtocol tlsClientProtocol = new TlsClientProtocol(
     socket.getInputStream(), socket.getOutputStream(), secureRandom);
@@ -73,6 +76,8 @@ The HTTP response is read as an InputStream
 
     InputStream input = tlsClientProtocol.getInputStream();
     System.out.println(convertStreamToString(input));
+
+Stream to String function:
 
     static String convertStreamToString(java.io.InputStream is) {
       java.util.Scanner s = new java.util.Scanner(is).useDelimiter("\\A");
