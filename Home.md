@@ -5,7 +5,7 @@ This library adds client certificate authentication, using a contactless smart c
 
 * [Background](https://github.com/matthewcaperon/contactless-tls/wiki/Background) - Provides a brief overview of the TLS session and at which stage the smart card is used.
 
-* [Library Overview](https://github.com/matthewcaperon/contactless-tls/wiki/Library-Overview) - How to import the library and description of the library components of the contactless-TLS solution.
+* [Library Overview](https://github.com/matthewcaperon/contactless-tls/wiki/Library-Overview) - How to import the library and a description of the library components in the contactless-TLS solution.
 
 * [Card Drivers](https://github.com/matthewcaperon/contactless-tls/wiki/Card-Drivers) - Software and MicroKey smart card drivers and platform compatibility.
 
