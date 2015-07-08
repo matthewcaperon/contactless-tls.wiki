@@ -19,7 +19,7 @@ In this walkthrough the libraries are saved into a created 'libs' folder in the 
 <br />
 ******* Step Required ONLY when using a MicroKey smart card *******<br /> 
 <br />Use the MicroKey java smart card IO driver instead of SoftCard driver:
-- MicroKey driver ([mxkeyscio.jar](https://github.com/matthewcaperon/contactless-tls/blob/master/card-drivers/mxkeyscio.jar?raw=true))
+- MicroKey driver ([mxkeyscio.jar](https://github.com/matthewcaperon/contactless-tls/blob/master/card-drivers/microkeyscio.jar?raw=true))
 
 ******************************************************************************* <br />
 
