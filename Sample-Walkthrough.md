@@ -77,7 +77,7 @@ Next load in the credential files. Each CA certificate is read into a multidimen
 The file bytes of the CA certs, client cert and key paths are used as part of the TLS Setup.
 Modify the file paths, if your credentials exist in a different location to the project root.
 
-### Smart Card Detection
+### Smart Card Detection (Optional for SoftCard)
 
 Use javax smart card IO library to select the terminal and wait for card.
 
