@@ -79,7 +79,9 @@ Modify the file paths, if your credentials exist in a different location to the 
 
 ### Smart Card Detection (Optional for SoftCard)
 
-Use javax smart card IO library to select the terminal and wait for card.
+This step in SoftCard mode is optional and is used for a demo of any smart card triggering the TLS Connection.<br />
+
+Use javax smart card IO library to select the terminal and wait for card. 
 
     TerminalFactory factory = TerminalFactory.getDefault();
     List<CardTerminal> terminals = factory.terminals().list();
@@ -94,8 +96,6 @@ Use javax smart card IO library to select the terminal and wait for card.
 Wait up to 10 seconds then check if a card it present. The card will be read from the first available reader.
 
 ### TLS Setup
-
-In SoftCard mode any card present at the selected terminal will begin the TLS Session.
 
     Smartcard smartcard = new SoftCard(Files.readAllBytes(clientKeyFile.toPath()), 
                                        Files.readAllBytes(clientCertFile.toPath()));
