@@ -10,14 +10,14 @@ To create a new project with NetBeans: <br />
 * Enter your project name and location and click 'finish'
 
 Secondly download and add the required libraries into the project dependencies:
-- [SpongyCastle](https://github.com/matthewcaperon/contactless-tls/blob/master/libs/core-1.51.0.0.jar?raw=true) Core library 
-- [Contactless-TLS](https://github.com/matthewcaperon/contactless-tls/blob/master/lib-cltls/dist/contactless-tls.jar?raw=true) library 
-- [SoftCard](https://github.com/matthewcaperon/contactless-tls/blob/master/card-drivers/softcard/dist/softcard.jar?raw=true) driver 
+- [SpongyCastle](https://rtyley.github.io/spongycastle/) Core library ([core-1.51.0.0.jar](https://github.com/matthewcaperon/contactless-tls/blob/master/libs/core-1.51.0.0.jar?raw=true))
+- Contactless-TLS library ([contactless-tls.jar](https://github.com/matthewcaperon/contactless-tls/blob/master/lib-cltls/dist/contactless-tls.jar?raw=true))
+- SoftCard driver ([softcard.jar](https://github.com/matthewcaperon/contactless-tls/blob/master/card-drivers/softcard/dist/softcard.jar?raw=true))
 
 <br />
 ******* Step Required ONLY when using a MicroKey smart card *******<br /> 
-<br />Use the MicroKey driver instead of SoftCard driver:
-- [MicroKey](https://github.com/matthewcaperon/contactless-tls/blob/master/card-drivers/mxkeyscio.jar?raw=true) driver
+<br />Use the MicroKey java smart card IO driver instead of SoftCard driver:
+- MicroKey driver ([mxkeyscio.jar](https://github.com/matthewcaperon/contactless-tls/blob/master/card-drivers/mxkeyscio.jar?raw=true))
 
 ******************************************************************************* <br />
 
