@@ -1,4 +1,4 @@
-<br />This walkthrough covers:<br />
+<br />This walk-through covers:<br />
   1. [Project Setup](https://github.com/matthewcaperon/contactless-tls/wiki/Sample-Walkthrough#1-project-setup)<br />
   2. [Project Dependencies](https://github.com/matthewcaperon/contactless-tls/wiki/Sample-Walkthrough#2-project-dependencies)<br />
   3. [Project Files](https://github.com/matthewcaperon/contactless-tls/wiki/Sample-Walkthrough#3-project-files)<br />
@@ -24,7 +24,7 @@ Secondly download the required libraries:
 - Contactless-TLS library ([contactless-tls.jar](https://github.com/matthewcaperon/contactless-tls/blob/master/lib-cltls/dist/contactless-tls.jar?raw=true))
 - SoftCard driver ([softcard.jar](https://github.com/matthewcaperon/contactless-tls/blob/master/card-drivers/softcard/dist/softcard.jar?raw=true))
 
-In this walkthrough the libraries are saved into a created 'libs' folder in the project root directory.
+In this walk-through the libraries are saved into a created 'libs' folder in the project root directory.
 
 <br />
 ******* Step Required ONLY when using a MicroKey smart card *******<br /> 
