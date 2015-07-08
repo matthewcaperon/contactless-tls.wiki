@@ -1,14 +1,12 @@
 <br />This walkthrough covers:<br />
-  1. [Project Setup](https://github.com/matthewcaperon/contactless-tls/wiki/Sample-Walkthrough#project-setup)<br />
+  1. [Project Setup](#project-setup)<br />
   2. [Project Dependencies](https://github.com/matthewcaperon/contactless-tls/wiki/Sample-Walkthrough#project-dependencies)<br />
   3. [Project Files](https://github.com/matthewcaperon/contactless-tls/wiki/Sample-Walkthrough#project-files)<br />
-  4. [CA and Client Credentials](https://github.com/matthewcaperon/contactless-tls/wiki/Sample-Walkthrough#ca-and-client-credentials)<br />
+  4. [CA and Client Credentials](#ca-and-client-credentials)<br />
   5. [Smart Card Detection](https://github.com/matthewcaperon/contactless-tls/wiki/Sample-Walkthrough#smart-card-detection-optional-for-softcard)<br />
   6. [TLS Setup](https://github.com/matthewcaperon/contactless-tls/wiki/Sample-Walkthrough#tls-setup)<br />
   7. [Secure Communication](https://github.com/matthewcaperon/contactless-tls/wiki/Sample-Walkthrough#secure-communication)<br />
   8. [Running the Sample](https://github.com/matthewcaperon/contactless-tls/wiki/Sample-Walkthrough#running-the-sample)<br />
-
-### 1. Project Setup
 
 For this walk-through we are going to be making a very simple java application. <br />
 This sample will use the software smart card library which allows any smart card to begin a TLS Connection. 
