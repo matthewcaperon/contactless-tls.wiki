@@ -50,9 +50,11 @@ If you want to setup your own host and credentials click [here](http://linuxconf
 
 The project root directory with a NetBeans project: 
 
-* src
-* libs
-* nbproject
+* /src
+* /libs
+* /nbproject
+* build.xml
+* manifest.mf
 * ca1.crt
 * ca2.crt
 * client.crt
