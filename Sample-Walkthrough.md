@@ -89,7 +89,7 @@ Modify the file paths, if your credentials exist in a different location to the 
 
 ### 5. Smart Card Detection (Optional for SoftCard)
 
-This step in SoftCard mode is optional and is used for a demo of any smart card triggering the TLS Connection.<br />
+This step in SoftCard mode is optional and is used for a demo, where any smart card can trigger the establishment of the TLS Connection.<br />
 
 Use javax smart card IO library to select the terminal and wait for card. 
 
