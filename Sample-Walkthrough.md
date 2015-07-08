@@ -153,6 +153,11 @@ Convert InputStream to String function:
       return s.hasNext() ? s.next() : "";
     }
 
+The delimiter “\A” is the regex to match the beginning of the String.
+<br />
+
+### Running the Sample
+
 Use your IDE to add necessary java imports (Alt+Return NetBeans)/(Hover mouse Eclipse).
 
 Finally handle the exceptions by surrounding with try-catch or add a throws signature to main.
