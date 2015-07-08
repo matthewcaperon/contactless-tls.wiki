@@ -1,4 +1,14 @@
-### Project Setup
+<br />This walkthrough covers:<br />
+  1. [Project Setup](https://github.com/matthewcaperon/contactless-tls/wiki/Sample-Walkthrough#project-setup)<br />
+  2. [Project Dependencies](https://github.com/matthewcaperon/contactless-tls/wiki/Sample-Walkthrough#project-dependencies)<br />
+  3. [Project Files](https://github.com/matthewcaperon/contactless-tls/wiki/Sample-Walkthrough#project-files)<br />
+  4. [CA and Client Credentials](https://github.com/matthewcaperon/contactless-tls/wiki/Sample-Walkthrough#ca-and-client-credentials)<br />
+  5. [Smart Card Detection](https://github.com/matthewcaperon/contactless-tls/wiki/Sample-Walkthrough#smart-card-detection-optional-for-softcard)<br />
+  6. [TLS Setup](https://github.com/matthewcaperon/contactless-tls/wiki/Sample-Walkthrough#tls-setup)<br />
+  7. [Secure Communication](https://github.com/matthewcaperon/contactless-tls/wiki/Sample-Walkthrough#secure-communication)<br />
+  8. [Running the Sample](https://github.com/matthewcaperon/contactless-tls/wiki/Sample-Walkthrough#running-the-sample)<br />
+
+### 1. Project Setup
 
 For this walk-through we are going to be making a very simple java application. <br />
 This sample will use the software smart card library which allows any smart card to begin a TLS Connection. 
@@ -23,7 +33,7 @@ In this walkthrough the libraries are saved into a created 'libs' folder in the 
 
 ******************************************************************************* <br />
 
-### Project Dependencies 
+### 2. Project Dependencies 
 
 To add the libraries to a NetBeans project: <br />
 Project Properties-> 'Libraries' Category-> 'Compile' Tab-> 'Add JAR/Folder'
@@ -37,7 +47,7 @@ Libraries added in the NetBeans IDE:
 
 ![NetBeans Library Setup](https://raw.githubusercontent.com/matthewcaperon/contactless-tls/master/images/netbeans.png?raw=true)
 
-### Project Files
+### 3. Project Files
 
 An example host <https://ssl.microexpert.com> and credentials have been provided for this sample. 
 
@@ -60,7 +70,7 @@ The project root directory with a NetBeans project:
 * client.crt
 * client.key
 
-### CA and Client Credentials
+### 4. CA and Client Credentials
 
 Next load in the credential files. Each CA certificate is read into a multidimensional byte array (list). The client certificate and key file path are stored as java File objects.
 
@@ -77,7 +87,7 @@ Next load in the credential files. Each CA certificate is read into a multidimen
 The file bytes of the CA certs, client cert and key paths are used as part of the TLS Setup.
 Modify the file paths, if your credentials exist in a different location to the project root.
 
-### Smart Card Detection (Optional for SoftCard)
+### 5. Smart Card Detection (Optional for SoftCard)
 
 This step in SoftCard mode is optional and is used for a demo of any smart card triggering the TLS Connection.<br />
 
@@ -95,7 +105,7 @@ Use javax smart card IO library to select the terminal and wait for card.
 
 Wait up to 10 seconds then check if a card it present. The card will be read from the first available reader.
 
-### TLS Setup
+### 6. TLS Setup
 
     Smartcard smartcard = new SoftCard(Files.readAllBytes(clientKeyFile.toPath()), 
                                        Files.readAllBytes(clientCertFile.toPath()));
@@ -133,7 +143,7 @@ Attempt to establish the TLS Session:
      
     tlsClientProtocol.connect(client);
 
-### Secure Communication
+### 7. Secure Communication
 
 The TLS Session has now been established.
 This example shows sending a HTTP GET. Additional headers could be written to the stream.
@@ -159,7 +169,7 @@ Convert InputStream to String function:
 The delimiter “\A” is the regex to match the beginning of the String.
 <br />
 
-### Running the Sample
+### 8. Running the Sample
 
 Use your IDE to add necessary java imports (Alt+Return NetBeans)/(Hover mouse Eclipse).
 
