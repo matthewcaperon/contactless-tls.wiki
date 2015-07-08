@@ -9,10 +9,12 @@ To create a new project with NetBeans: <br />
 * 'File'-> 'New Project'-> 'Java' Category -> 'Java Application' 
 * Enter your project name and location and click 'finish'
 
-Secondly download and add the required libraries into the project dependencies:
+Secondly download the required libraries:
 - [SpongyCastle](https://rtyley.github.io/spongycastle/) Core library ([core-1.51.0.0.jar](https://github.com/matthewcaperon/contactless-tls/blob/master/libs/core-1.51.0.0.jar?raw=true))
 - Contactless-TLS library ([contactless-tls.jar](https://github.com/matthewcaperon/contactless-tls/blob/master/lib-cltls/dist/contactless-tls.jar?raw=true))
 - SoftCard driver ([softcard.jar](https://github.com/matthewcaperon/contactless-tls/blob/master/card-drivers/softcard/dist/softcard.jar?raw=true))
+
+In this walkthrough the libraries are saved into a created 'libs' folder in the project root directory.
 
 <br />
 ******* Step Required ONLY when using a MicroKey smart card *******<br /> 
@@ -21,7 +23,30 @@ Secondly download and add the required libraries into the project dependencies:
 
 ******************************************************************************* <br />
 
+### Project Dependencies 
+
+To add the libraries to a NetBeans project: <br />
+Project Properties-> 'Libraries' Category-> 'Compile' Tab-> 'Add JAR/Folder'
+
+To add the libraries to an Eclipse project: <br />
+Project Properties-> 'Java Build Path' Category-> 'Libraries' Tab-> 'Add JARs...' or 'Add External JARs...'
+
+The libraries in this sample exist within the 'libs' project folder.
+
+Libraries added in the NetBeans IDE:
+
+![NetBeans Library Setup](https://raw.githubusercontent.com/matthewcaperon/contactless-tls/master/images/netbeans.png?raw=true)
+
 ### Project Files
+
+An example host <https://ssl.microexpert.com> and credentials have been provided for this sample. 
+
+Click [here](https://github.com/matthewcaperon/contactless-tls/blob/master/downloads/credentials.zip?raw=true) to download the CA and client credentials. Place them in the project root directory or a location of your choice.
+
+The sample credentials contain 2 CA certificates, a client certificate and private key. 
+
+If you want to setup your own host and credentials click [here](http://linuxconfig.org/apache-web-server-ssl-authentication) for a reference to help setup your own host enabled with SSL/TLS using the web server [Apache](https://httpd.apache.org/) and using [OpenSSL](http://www.openssl.org/) to create the credentials.
+<br />
 
 The project root directory with a NetBeans project: 
 
@@ -33,34 +58,9 @@ The project root directory with a NetBeans project:
 * client.crt
 * client.key
 
-### Project Dependencies 
-
-To add the libraries to a NetBeans project: <br />
-Project Properties-> 'Libraries' Category-> 'Compile' Tab-> 'Add JAR/Folder'
-
-To add the libraries to an Eclipse project: <br />
-Project Properties-> 'Java Build Path' Category-> 'Libraries' Tab-> 'Add JARs...' or 'Add External JARs...'
-
-The libraries in this example exist within the 'libs' project directory.
-
-Libraries added in the NetBeans IDE:
-
-![NetBeans Library Setup](https://raw.githubusercontent.com/matthewcaperon/contactless-tls/master/images/netbeans.png?raw=true)
-
-
 ### CA and Client Credentials
 
-Three files are required by the Software Smart Card module. They are placed in the project root directory in this example. Modify the path as required for a different location.
-
-An example host <https://ssl.microexpert.com> and credentials have been provided for this sample. 
-
-Click [here](https://github.com/matthewcaperon/contactless-tls/blob/master/downloads/credentials.zip?raw=true) to download the CA and client credentials. Place them in the project directory or a location of your choice.
-The package contains the 2 CA certificates, a client certificate and private key. 
-
-If you want to setup your own host and credentials click [here](http://linuxconfig.org/apache-web-server-ssl-authentication) for a reference to help setup your own host enabled with SSL/TLS using the web server [Apache](https://httpd.apache.org/) and using [OpenSSL](http://www.openssl.org/) to create the credentials.
-<br />
-
-Next we need to load in all the credentials. Each CA certificate is read into a multidimensional byte array (list). The client certificate and key file full path string is found.
+Next load in the credential files. Each CA certificate is read into a multidimensional byte array (list). The client certificate and key file path are stored as java File objects.
 
         File caCertFile1   = new File("ca1.crt"); 
         File caCertFile2   = new File("ca2.crt");
@@ -72,7 +72,8 @@ Next we need to load in all the credentials. Each CA certificate is read into a 
         File clientCertFile = new File("client.crt"); 
         File clientKeyFile = new File("client.key");
 
-The file paths of the CA certs, client cert and key are used as part of the TLS Setup. The project root directory contains all the downloaded credentials in this example.
+The file bytes of the CA certs, client cert and key paths are used as part of the TLS Setup.
+Modify the file paths, if your credentials exist in a different location to the project root.
 
 ### Smart Card Detection
 
@@ -88,7 +89,7 @@ Use javax smart card IO library to select the terminal and wait for card.
         return;
     }
 
-The card will be read from the first available reader.
+Wait up to 10 seconds then check if a card it present. The card will be read from the first available reader.
 
 ### TLS Setup
 
@@ -101,7 +102,7 @@ The software library performs the functionality that would normally be carried o
 <br /><br />
 ******* Step Required ONLY when using a MicroKey smart card *******
 
-Use the MicroKey smart card instead of SoftCard smart card.<br /> 
+Use the MicroKey class instead of SoftCard class.<br /> 
  The selected terminal is provided to the MicroKey IO driver. 
 
     // For MicroKey Card
